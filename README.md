@@ -1,6 +1,8 @@
 # NHANES diabetes screening analysis
 
-This repository accompanies the authors' v11 preparation for Frontiers in Public Health. The main equation and cut-offs remain frozen from v8; comparator decomposition and calibration analyses were added in v9. The v10 update clarifies reporting and enables the new comparator script to run on Windows. It contains the frozen main equation, model development and evaluation code, supplementary analyses, aggregate results, resampling metrics, and figure source data. The manuscript compares referral rules under operational constraints. Its score cutoffs are operational cutpoints, not validated absolute-risk thresholds.
+This repository accompanies the PeerJ submission, *Age and health-care access in non-laboratory diabetes screening: an NHANES audit and exploratory comparison of referral strategies*. It contains the public materials from Supplemental Data S1 and S2, including the frozen screening equation, analysis code, aggregate results, archived resampling metrics, and figure source data. The cutoff rules define screening referrals at specified testing volumes.
+
+Start with [the PeerJ reproduction guide](START_HERE_SUBMISSION.md). For full computational reproduction, extract Supplemental Data S3 into the repository root, preserving the relative paths. S3 is supplied separately with the PeerJ submission and contains the frozen NHANES-derived analysis inputs and saved R objects. The original public-use survey files are available from CDC NHANES.
 
 ## What runs directly
 
@@ -11,6 +13,15 @@ python -m pip install -r requirements.txt
 python tools/check_release.py
 python reproducibility/predict_locked.py examples/people_synthetic.csv predictions.csv
 python tools/render_figures.py reproduced_figures
+```
+
+To reproduce the five standalone PeerJ figure PDFs with the updated Figure 5, install the figure requirements and run the PeerJ renderer:
+
+```sh
+python -m pip install -r figure_updates/figure5_scienceplots_20261118/code/requirements.txt
+python -m pip install pypdf
+python tools/render_peerj_figures.py reproduced_peerj_figures
+python figure_updates/figure5_scienceplots_20261118/code/verify_figure5.py .
 ```
 
 The prediction example contains synthetic people only. Required inputs are age, waist, height, male, family history, hypertension and inactivity. Waist and height use the same units; binary indicators must be observed 0/1. Unknown values must not be coded as zero. The output is research arithmetic, not a clinical diagnosis or a calibrated individual risk estimate.
@@ -61,13 +72,14 @@ Local calibration requires the companion frozen main inputs. The AUC replay requ
 | `supplement/tables/` | Frozen aggregate tables for the manuscript supplements |
 | `figures/source_data/` | Frozen aggregate inputs for five figures |
 | `archive/` | Original figure and cohort-export scripts, with historical path assumptions |
-| `tools/` | Portable figure renderer and release verification |
+| `tools/` | PeerJ figure renderer, archived figure renderers, and release verification |
+| `figure_updates/figure5_scienceplots_20261118/` | Updated Figure 5 source data, plotting code, and independent interval replay |
 | `analysis/comparator_calibration/` | Comparator decomposition and calibration scripts and their aggregate outputs (see its README) |
 | `analysis/ranking_budget_stability/` | ranking, integer-budget and cycle-stability analyses (Supplementary Material S26–S27; Figures S6–S7) |
 
-Legacy `S0/S1/S4` names in the code correspond to manuscript `R0/R1/R4`. Historical filenames ending in v5 or v7 identify code lineage; they do not mean that an older manuscript should replace v8. `SOURCE_PROVENANCE.json` records unchanged source files and deliberate exclusions. All legacy scientific scripts retain their original bytes. The portable figure wrapper changes input/output paths only; v8 submission images remain authoritative because font and raster settings can vary.
+Legacy `S0/S1/S4` names in the code correspond to manuscript `R0/R1/R4`. Historical filenames ending in v5 or v7 identify code lineage; they do not mean that an older manuscript should replace v8. `SOURCE_PROVENANCE.json` records unchanged source files and deliberate exclusions. All legacy scientific scripts retain their original bytes. The PeerJ figure renderer uses the dedicated Figure 5 module and archived inputs for Figures 1–4. The archived rendering tools preserve the earlier layouts.
 
-The original `auc_v7.py` writes historical provenance prose about retaining the old overall interval. In the v8 manuscript the overall equation AUC uses the full-pipeline interval. Consult the numeric `auc_summary.csv` and v8 text for the current reporting choice.
+The original `auc_v7.py` writes historical provenance prose about retaining the old overall interval. In the v8 manuscript the overall equation AUC uses the full-pipeline interval. The numeric `auc_summary.csv` records the full-pipeline interval used for the overall equation AUC.
 
 ## Publication and reuse status
 

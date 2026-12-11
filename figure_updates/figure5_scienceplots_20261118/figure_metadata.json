@@ -1,0 +1,47 @@
+{
+  "width_px": 4320,
+  "height_px": 3960,
+  "dpi": 450,
+  "colour_mode": "RGB",
+  "native_size_inches": [
+    9.6,
+    8.8
+  ],
+  "minimum_native_font_pt": 11,
+  "minimum_font_at_180mm_width_pt": 8.120078740157481,
+  "style": [
+    "science",
+    "no-latex"
+  ],
+  "scienceplots_version": "2.2.2",
+  "participant_level_data_used": false,
+  "models_refitted": false,
+  "source_files": {
+    "summary_all.csv": {
+      "original_path": "analysis/ranking_budget_stability/results/summary_all.csv",
+      "sha256": "06291eb2cb1e452405eeb8943047f7708d3662f097750b2cfc2216a78a82f977"
+    },
+    "budget_simultaneous_intervals.csv": {
+      "original_path": "analysis/ranking_budget_stability/results/budget_simultaneous_intervals.csv",
+      "sha256": "0def95ee008e66446e38323f7852e0c8def4b1ea198acb02117f10932796279d"
+    },
+    "sample_coverage.csv": {
+      "original_path": "analysis/ranking_budget_stability/results/sample_coverage.csv",
+      "sha256": "68d0ee9c5bdd93f29bad63d213bdc1adbbfd709ec878fcef9eb4bdf467053047"
+    },
+    "Figure5_panels_BC.csv": {
+      "original_path": "analysis/hypertension_budget/results/Figure5_panels_BC.csv",
+      "sha256": "80abc8fb551898130ba9e289533f97616dd596d31a8594c25932bc44ffed38d8"
+    }
+  },
+  "visual_review": {
+    "status": "PASS",
+    "data_rows_exactly_identical_to_previous": 24,
+    "rendered_formats": [
+      "png",
+      "tif",
+      "pdf",
+      "svg"
+    ]
+  }
+}

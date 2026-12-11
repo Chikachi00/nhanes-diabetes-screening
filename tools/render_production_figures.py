@@ -27,9 +27,9 @@ for number,name in [(1,'Figure1_cohort_flow'),(2,'Figure2_case_score_distributio
     source=Q/'no_letters_base/figures'
     for ext in ['png','pdf','svg']:shutil.copy2(source/(name+'.'+ext),P/f'Figure {number}.{ext}')
     im=Image.open(P/f'Figure {number}.png').convert('RGB');im.save(P/f'Figure {number}.tif',compression='tiff_lzw',dpi=(390,390))
-sys.argv=[str(C/'analysis/reviewer_response_v11/figure5.py'),str(C),str(C/'analysis/reviewer_response_v11/results'),str(P)]
+sys.argv=[str(C/'analysis/hypertension_budget/figure5.py'),str(C),str(C/'analysis/hypertension_budget/results'),str(P)]
 # The figure writer regenerates only a rendering metadata file in the working copy.
-metadata=C/'analysis/reviewer_response_v11/results/Figure5_render_metadata.json';prior=metadata.read_bytes()
+metadata=C/'analysis/hypertension_budget/results/Figure5_render_metadata.json';prior=metadata.read_bytes()
 runpy.run_path(sys.argv[0],run_name='__main__');metadata.write_bytes(prior)
 for number in range(1,6):
     t=P/f'Figure {number}.svg'
