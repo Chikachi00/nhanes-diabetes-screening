@@ -1,10 +1,12 @@
 # NHANES diabetes screening analysis
 
-This repository accompanies the PeerJ submission, *Age and health-care access in non-laboratory diabetes screening: an NHANES audit and exploratory comparison of referral strategies*. It contains the public materials from Supplemental Data S1 and S2, including the frozen screening equation, analysis code, aggregate results, archived resampling metrics, and figure source data. The cutoff rules define screening referrals at specified testing volumes.
+This repository provides the public analysis code and aggregate results for *Age and health-care access in non-laboratory diabetes screening: an NHANES audit and exploratory comparison of referral strategies*. It includes the frozen screening equation, aggregate tables, archived resampling metrics, and figure source data.
 
-Start with [the PeerJ reproduction guide](START_HERE_SUBMISSION.md). For full computational reproduction, extract Supplemental Data S3 into the repository root, preserving the relative paths. S3 is supplied separately with the PeerJ submission and contains the frozen NHANES-derived analysis inputs and saved R objects. The original public-use survey files are available from CDC NHANES.
+**Journal of Diabetes & Metabolic Disorders (JDMD)** — [Start here to reproduce the JDMD manuscript](START_HERE_JDMD.md). The manuscript-specific archives are Online Resources 4–6 (ESM_4.zip through ESM_6.zip). The public repository supports code inspection and checks with aggregate or synthetic inputs. The participant-level files and saved model objects needed for the full replay are supplied with the manuscript. Use the three Online Resources together to reproduce that version.
 
-## What runs directly
+**Earlier PeerJ version** — [Archived PeerJ reproduction guide](START_HERE_SUBMISSION.md). This guide uses the earlier Supplemental Data S1–S3 names. The PeerJ figure renderer and related notes below are retained for that version.
+
+## What runs directly in this repository
 
 From the extracted repository root, with Python 3 and the packages in `requirements.txt`:
 
@@ -15,7 +17,7 @@ python reproducibility/predict_locked.py examples/people_synthetic.csv predictio
 python tools/render_figures.py reproduced_figures
 ```
 
-To reproduce the five standalone PeerJ figure PDFs with the updated Figure 5, install the figure requirements and run the PeerJ renderer:
+For the earlier PeerJ figure set, install the figure requirements and run the archived PeerJ renderer:
 
 ```sh
 python -m pip install -r figure_updates/figure5_scienceplots_20261118/code/requirements.txt
@@ -29,6 +31,8 @@ The prediction example contains synthetic people only. Required inputs are age, 
 `tools/check_release.py` verifies source hashes, Python syntax, frozen parameters, synthetic predictions and all normal/bootstrap-SE and percentile intervals against the archived 1,000-replicate metric files. It does not refit R models.
 
 ## Main analysis and required data
+
+For the JDMD manuscript, follow the [JDMD reproduction guide](START_HERE_JDMD.md) and run these steps in the directory assembled from the three Online Resources.
 
 ```sh
 python reproducibility/download_nhanes.py raw
