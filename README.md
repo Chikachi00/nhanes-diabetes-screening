@@ -2,11 +2,31 @@
 
 This repository provides the public analysis code and aggregate results for *Age and health-care access in non-laboratory diabetes screening: an NHANES audit and exploratory comparison of referral strategies*. It includes the frozen screening equation, aggregate tables, archived resampling metrics, and figure source data.
 
-**Journal of Diabetes & Metabolic Disorders (JDMD)** — [Start here to reproduce the JDMD manuscript](START_HERE_JDMD.md). The manuscript-specific archives are Online Resources 4–6 (ESM_4.zip through ESM_6.zip). The public repository supports code inspection and checks with aggregate or synthetic inputs. The participant-level files and saved model objects needed for the full replay are supplied with the manuscript. Use the three Online Resources together to reproduce that version.
+## Current analysis for Frontiers in Public Health
 
-**Earlier PeerJ version** — [Archived PeerJ reproduction guide](START_HERE_SUBMISSION.md). This guide uses the earlier Supplemental Data S1–S3 names. The PeerJ figure renderer and related notes below are retained for that version.
+[Reproduction guide](START_HERE_FRONTIERS.md) · [Cross-cycle results](analysis/stability/intervals.csv) · [Analysis notes](analysis/stability/README.md)
 
-## What runs directly in this repository
+The study compares referral strategies by age and health-care access at different testing volumes. Supplements S28 and S29 examine model selection across six held-out NHANES cycles and reversal of the development and evaluation periods. These post hoc checks reuse NHANES participants and do not establish prospective performance.
+
+To verify the public summaries and generate Figures 3, 5 and S5–S8 from a fresh clone, run the following commands in the repository root with Python 3.12.
+
+~~~sh
+python -m pip install -r requirements-frontiers.txt
+python tools/check_release.py
+python tools/check_stability.py
+python analysis/stability/figure.py reproduced_frontiers
+~~~
+
+Full model refits require the companion inputs. See the guide for the distinction between the public repository and Online Resources 4–6.
+
+## Earlier versions
+
+- [JDMD reproduction guide](START_HERE_JDMD.md)
+- [PeerJ reproduction guide](START_HERE_SUBMISSION.md)
+
+The commands below document the earlier releases. Use the commands above for the current figure layouts.
+
+## Legacy checks and rendering
 
 From the extracted repository root, with Python 3 and the packages in `requirements.txt`:
 
@@ -69,6 +89,7 @@ Local calibration requires the companion frozen main inputs. The AUC replay requ
 | Directory | Contents |
 |---|---|
 | `reproducibility/` | Download/hash checks, frozen main parameters, main point refit and interval replay |
+| `analysis/stability/` | S28–S29 scripts and aggregate results, plus the renderer for Figures 3, 5 and S5–S8 |
 | `analysis/` | S17 later-period implementation, saved-model checks, local calibration, S19 paired AUC replay |
 | `fext/` | Family-history missing/unknown sensitivity and saved denoising replay |
 | `supplementary_500/` | Audited 500-replicate access and joint-cutoff analyses |
@@ -81,7 +102,7 @@ Local calibration requires the companion frozen main inputs. The AUC replay requ
 | `analysis/comparator_calibration/` | Comparator decomposition and calibration scripts and their aggregate outputs (see its README) |
 | `analysis/ranking_budget_stability/` | ranking, integer-budget and cycle-stability analyses (Supplementary Material S26–S27; Figures S6–S7) |
 
-Legacy `S0/S1/S4` names in the code correspond to manuscript `R0/R1/R4`. Historical filenames ending in v5 or v7 identify code lineage; they do not mean that an older manuscript should replace v8. `SOURCE_PROVENANCE.json` records unchanged source files and deliberate exclusions. All legacy scientific scripts retain their original bytes. The PeerJ figure renderer uses the dedicated Figure 5 module and archived inputs for Figures 1–4. The archived rendering tools preserve the earlier layouts.
+Legacy `S0/S1/S4` names in the code correspond to manuscript `R0/R1/R4`. Historical filenames ending in v5 or v7 identify code lineage; they are retained for reproducibility. `SOURCE_PROVENANCE.json` records unchanged source files and deliberate exclusions. All legacy scientific scripts retain their original bytes. The PeerJ figure renderer uses the dedicated Figure 5 module and archived inputs for Figures 1–4. The archived rendering tools preserve the earlier layouts.
 
 The original `auc_v7.py` writes historical provenance prose about retaining the old overall interval. In the v8 manuscript the overall equation AUC uses the full-pipeline interval. The numeric `auc_summary.csv` records the full-pipeline interval used for the overall equation AUC.
 
