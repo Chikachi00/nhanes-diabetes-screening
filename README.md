@@ -8,7 +8,9 @@ This repository provides the public analysis code and aggregate results for *Age
 
 The study compares referral strategies by age and health-care access at different testing volumes. Supplements S28 and S29 examine model selection across six held-out NHANES cycles and reversal of the development and evaluation periods. These post hoc checks reuse NHANES participants and do not establish prospective performance.
 
-To verify the public summaries and generate Figures 3, 5 and S5–S8 from a fresh clone, run the following commands in the repository root with Python 3.12.
+[Supplement S30](analysis/s30_guideline_access/S30_results.csv) compares the US screening rules with guideline eligibility. [Supplement S31](analysis/s31_knhanes/results.csv) tests the unchanged equation in 21,704 adults from KNHANES. Ranking improved relative to the adapted Bang score, but the original R0 threshold referred fewer adults and detected a smaller proportion of positives. See the [main figure instructions](START_HERE_FRONTIERS.md#current-main-figures-and-additional-analyses) for Figures 1–6. Individual KNHANES records are excluded.
+
+To verify the public summaries and generate Figures S5–S8 from a fresh clone, run the following commands in the repository root with Python 3.12.
 
 ~~~sh
 python -m pip install -r requirements-frontiers.txt
@@ -17,14 +19,14 @@ python tools/check_stability.py
 python analysis/stability/figure.py reproduced_frontiers
 ~~~
 
-Full model refits require the companion inputs. See the guide for the distinction between the public repository and Online Resources 4–6.
+Full model refits require the companion inputs. See the guide for the distinction between the public repository and Supplementary Materials 4–6.
 
 ## Earlier versions
 
 - [JDMD reproduction guide](START_HERE_JDMD.md)
 - [PeerJ reproduction guide](START_HERE_SUBMISSION.md)
 
-The commands below document the earlier releases. Use the commands above for the current figure layouts.
+The commands below document the earlier releases. Use the Frontiers guide for the current figure layouts.
 
 ## Legacy checks and rendering
 
