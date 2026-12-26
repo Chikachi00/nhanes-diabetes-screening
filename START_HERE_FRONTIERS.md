@@ -23,7 +23,7 @@ S28 uses six outer folds, with model choice inside the training cycles. S29 reve
 
 ## Current main figures and additional analyses
 
-[US guideline comparison (S30)](analysis/s30_guideline_access/S30_results.csv) and [Korean external validation (S31)](analysis/s31_knhanes/results.csv) contain aggregate statistics. The latter applies the US equation and fixed thresholds to 2014–2018 KNHANES. The matched rule uses a newly estimated cut-off in each replicate. Uncertainty uses the supplied 79 strata and 960 PSUs.
+[US guideline comparison (S30)](analysis/s30_guideline_access/S30_results.csv), [Korean external validation (S31)](analysis/s31_knhanes/results.csv), and [repeated PSU K-fold cross-validation (S33)](analysis/s33_kfold/kfold_summary.csv) contain aggregate statistics. S31 applies the US equation and fixed thresholds to 2014–2018 KNHANES. The matched rule uses a newly estimated cut-off in each replicate. Uncertainty uses the supplied 79 strata and 960 PSUs. S33 runs 20 repeats of 10-fold and 5-fold PSU cross-validation in NHANES (`analysis/s33_kfold/kfold_cv.py`).
 
 From the public repository root, with Arial or Liberation Sans available, run the following to generate six TIFF, PNG and vector PDF figures. Font and library versions can affect rendering.
 
